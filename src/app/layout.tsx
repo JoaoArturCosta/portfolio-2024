@@ -1,37 +1,17 @@
 import type { Metadata } from "next";
-import { Montserrat as FontSans } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import Navbar from "@/components/nav-bar";
-import Footer from "@/components/Footer";
-
-const fontSans = FontSans({ subsets: ["latin"], variable: "--font-sans", }
-);
 
 export const metadata: Metadata = {
-  title: "João Costa - Software Engineer",
-  description: "Software Engineer Portfolio",
+  metadataBase: new URL(process.env.SITE_URL ?? "https://joao-costa.vercel.app"),
+  title: "João Costa — AI Product Engineer & Founding Engineer",
+  description:
+    "I took an AI content planner and writer from concept to production at XEO360. Explore both products and the autonomous development systems I built to ship them.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={cn(
-        "min-h-screen h-full relative bg-background font-sans antialiased   ",
-        fontSans.variable,
-      )}>
-        <main className="relative flex flex-col min-h-screen ">
-          <Navbar />
-          <div className="flex-grow flex-1">
-            {children}
-          </div>
-          <Footer />
-        </main>
-      </body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   );
 }

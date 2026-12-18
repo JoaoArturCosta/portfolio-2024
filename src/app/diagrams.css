@@ -1,0 +1,220 @@
+.demo {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--ink);
+  color: var(--paper);
+  letter-spacing: -0.02em;
+  padding-inline: 5.5%;
+  scroll-margin-top: 6svh;
+}
+.demo figcaption,
+.diagram-controls,
+.demo-action {
+  display: flex;
+  align-items: center;
+}
+.demo figcaption {
+  gap: 0.85em;
+  font-size: clamp(11px, 2.85cqw, 21px);
+  padding-block: 6cqw 5cqw;
+}
+.demo figcaption .monogram {
+  width: 2em;
+}
+.demo figcaption span {
+  color: #b7b6af;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.blueprint {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  background-color: #121210;
+  background-image:
+    linear-gradient(#f6f5f00e 1px, transparent 1px), linear-gradient(90deg, #f6f5f00e 1px, transparent 1px);
+  background-size: calc(100% / 24) calc(100% / 14);
+  outline: 1px solid #ffffff26;
+  fill: currentColor;
+  font:
+    475 20px Inter,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.blueprint :is(.registration, .guide, .trace, .packet, .arrow, .brackets, .measure, .blocked) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.blueprint .registration {
+  stroke: #b4b3ad;
+}
+.blueprint .guide {
+  stroke: #676761;
+  stroke-dasharray: 4 5;
+  stroke-width: 1;
+}
+.blueprint .measure {
+  stroke: #85857f;
+  stroke-width: 1;
+}
+.blueprint .signal {
+  fill: currentColor;
+}
+.blueprint .signal,
+.blueprint .brackets,
+.blueprint .blocked {
+  color: #ff6a37;
+}
+.blueprint .standby {
+  color: #aaa9a1;
+  fill: currentColor;
+}
+.blueprint .standby .trace {
+  stroke-dasharray: 4 4;
+}
+.blueprint .blocked {
+  stroke-width: 3;
+}
+.blueprint .node {
+  fill: #141412;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.blueprint text {
+  fill: var(--paper);
+}
+.blueprint .author {
+  color: var(--ink);
+}
+.blueprint .author .node {
+  stroke: var(--accent);
+  fill: var(--accent);
+}
+.blueprint .author text,
+.blueprint .letter {
+  fill: #10100e;
+  font-weight: 580;
+}
+.blueprint .letter,
+.blueprint .notation,
+.blueprint .value {
+  font-family: Plex, monospace;
+  letter-spacing: 0;
+}
+.blueprint .notation {
+  font-size: 16px;
+  fill: #c1c1b9;
+}
+.blueprint .value {
+  font-size: 17px;
+}
+.blueprint .signal :is(.notation, .value) {
+  fill: #ff8454;
+}
+.blueprint .arrow {
+  stroke-width: 1.8;
+}
+.blueprint .packet {
+  stroke-width: 4.5;
+  stroke-dasharray: 7 100;
+  animation: transmit 1.65s ease-in-out 2 both;
+}
+.blueprint .volume {
+  transition:
+    y 0.45s ease,
+    height 0.45s ease;
+}
+@keyframes transmit {
+  from {
+    stroke-dashoffset: 7;
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+.diagram-controls {
+  justify-content: space-between;
+  gap: 0.5em;
+  padding-block: 5cqw;
+  font-size: clamp(14px, 3.55cqw, 26px);
+}
+.diagram-controls > span {
+  color: #d3d2cb;
+  text-wrap: balance;
+}
+.demo-action {
+  justify-content: space-between;
+  gap: 0.9em;
+  padding: 0.62em 0.85em;
+  border: 1px solid #979790;
+  font-weight: 480;
+  min-height: 42px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.demo-action svg {
+  color: #ff7745;
+  width: 1.1em;
+  height: 1.1em;
+}
+.demo-action:focus-visible {
+  outline-color: var(--paper);
+}
+@media (hover: hover) {
+  .demo-action:hover {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+  .demo-action:hover svg {
+    color: #ae3104;
+  }
+}
+.demo-action .switch {
+  display: inline-flex;
+  border: 1px solid currentColor;
+  padding: 2px;
+  width: 2.1em;
+}
+.demo-action .switch::after {
+  content: "";
+  width: 0.85em;
+  height: 0.85em;
+  background: currentColor;
+  transition: transform 0.22s;
+}
+.demo-action[data-pressed] .switch::after {
+  transform: translateX(calc(1.25em - 6px));
+  background: var(--accent);
+}
+@container (width < 335px) {
+  .demo-action {
+    padding-inline: 0.65em;
+    gap: 0.55em;
+  }
+  .demo figcaption {
+    gap: 0.55em;
+  }
+}
+@media (max-width: 720px) {
+  .case .demo {
+    grid-row: 1;
+  }
+}
+@media (max-height: 780px) {
+  body:has(.panel) .demo {
+    scroll-margin-top: 3svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blueprint .packet {
+    display: none;
+  }
+}

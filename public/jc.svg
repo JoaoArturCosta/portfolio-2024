@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 42" color="#171715" fill="#ff511b" stroke="#ff511b">
+  <title>João Costa</title>
+  <g id="jc">
+    <path d="M10 4H29V29L20 38H13L4 29V22 M72 4H49L40 13V29L49 38H72" stroke="currentColor" stroke-width="8" fill="none"/>
+    <path id="trace" d="M14 16H29.5L39.5 26H68" pathLength="100" stroke-width="4" fill="none"/>
+    <path d="M10 12H18V20H10Z M64 22H72V30H64Z" stroke="none"/>
+  </g>
+</svg>
